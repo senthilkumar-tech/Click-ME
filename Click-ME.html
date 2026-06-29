@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Button</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    background: #fdfcfb;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .cloud-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .cloud {
+    position: absolute;
+    background: radial-gradient(ellipse at center, rgba(255,235,242,0.55) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatCloud linear infinite;
+  }
+
+  .c1 { width: 500px; height: 280px; top: 5%; left: -10%; animation-duration: 40s; opacity: 0.7; }
+  .c2 { width: 380px; height: 200px; top: 20%; right: -8%; animation-duration: 55s; animation-direction: reverse; opacity: 0.5; }
+  .c3 { width: 600px; height: 300px; bottom: 10%; left: 20%; animation-duration: 48s; opacity: 0.6; }
+  .c4 { width: 280px; height: 160px; top: 60%; right: 5%; animation-duration: 35s; opacity: 0.4; }
+  .c5 { width: 420px; height: 220px; top: -5%; left: 40%; animation-duration: 60s; animation-direction: reverse; opacity: 0.45; }
+
+  @keyframes floatCloud {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(30px) translateY(-15px); }
+    50% { transform: translateX(60px) translateY(0); }
+    75% { transform: translateX(30px) translateY(15px); }
+    100% { transform: translateX(0) translateY(0); }
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 0;
+  }
+
+  .title {
+    font-size: clamp(13px, 2vw, 16px);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #c9a0b0;
+    margin-bottom: 0.5rem;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-size: clamp(11px, 1.5vw, 13px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #d9b8c6;
+    margin-bottom: 3rem;
+    font-family: 'Arial', sans-serif;
+    font-weight: 400;
+  }
+
+  .counter-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .counter-label {
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #d4a0b8;
+    margin-bottom: 0.5rem;
+  }
+
+  .counter {
+    font-size: clamp(72px, 18vw, 148px);
+    font-weight: 300;
+    color: #3a2e35;
+    line-height: 1;
+    font-family: 'Georgia', serif;
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-block;
+    min-width: 3ch;
+    text-align: center;
+    position: relative;
+  }
+
+  .counter.bump {
+    animation: bump 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes bump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.12); }
+    70% { transform: scale(0.97); }
+    100% { transform: scale(1); }
+  }
+
+  .milestone-msg {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.75rem;
+  }
+
+  .milestone-text {
+    font-size: 14px;
+    color: #c080a0;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    text-align: center;
+  }
+
+  .milestone-text.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .btn-wrap {
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-glow {
+    position: absolute;
+    inset: -12px;
+    border-radius: 100px;
+    background: radial-gradient(ellipse, rgba(240,180,205,0.35) 0%, transparent 70%);
+    animation: glowPulse 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+
+  .btn {
+    position: relative;
+    padding: 1.1rem 3.5rem;
+    font-size: clamp(15px, 2.5vw, 18px);
+    letter-spacing: 0.08em;
+    color: #7a3d58;
+    background: linear-gradient(135deg, #fce8f0 0%, #f9d8e8 50%, #f5cce2 100%);
+    border: 1.5px solid rgba(220,160,185,0.6);
+    border-radius: 100px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    box-shadow:
+      0 4px 20px rgba(220,150,180,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.7);
+    transition:
+      transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+      0 8px 32px rgba(220,150,180,0.38),
+      inset 0 1px 0 rgba(255,255,255,0.7);
+    background: linear-gradient(135deg, #fdedf4 0%, #fadde9 50%, #f7d2e5 100%);
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+    box-shadow:
+      0 2px 8px rgba(220,150,180,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .btn.pressed {
+    animation: btnPress 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes btnPress {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.93); }
+    70% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  .ripple-container {
+    position: absolute;
+    inset: 0;
+    border-radius: 100px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,200,220,0.5);
+    transform: scale(0);
+    animation: rippleAnim 0.55s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes rippleAnim {
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 500;
+    color: #5a3a48;
+    font-family: 'Georgia', serif;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d4a0b8;
+  }
+
+  .progress-wrap {
+    width: min(300px, 80vw);
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #d4a0b8;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(220,180,200,0.2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f0c0d8, #e8a0c0);
+    border-radius: 100px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e0c5d0;
+    position: fixed;
+    bottom: 1.5rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
+  .confetti-particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: confettiFall 1.2s ease-out forwards;
+    z-index: 999;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(160px) scale(0.4) rotate(360deg); }
+  }
+
+  @media (max-width: 480px) {
+    .stats-row { gap: 1.5rem; }
+    .btn { padding: 1rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cloud-bg" aria-hidden="true">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+  <div class="cloud c5"></div>
+</div>
+
+<div class="page">
+  <p class="title">A Study in Dedication</p>
+  <p class="subtitle">The Official Click Counter™</p>
+
+  <div class="counter-wrap">
+    <div class="counter-label">Times Clicked</div>
+    <div class="counter" id="counter" aria-live="polite" aria-label="Click count">0</div>
+    <div class="milestone-msg">
+      <div class="milestone-text" id="milestone-text"></div>
+    </div>
+  </div>
+
+  <div class="btn-wrap">
+    <div class="btn-glow"></div>
+    <button class="btn" id="main-btn" aria-label="Click this button">
+      <span class="ripple-container" id="ripple-container"></span>
+      Click. You know you want to.
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-value" id="streak">0</div>
+      <div class="stat-label">streak</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="cps">0.0</div>
+      <div class="stat-label">clicks/sec</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="best-cps">0.0</div>
+      <div class="stat-label">best/sec</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span>Next milestone</span>
+      <span id="next-milestone-label">10</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">This page serves no purpose. That's the point.</div>
+
+<script>
+const milestones = [
+  { at: 10,   msg: "You're just getting started." },
+  { at: 25,   msg: "Starting to form muscle memory." },
+  { at: 50,   msg: "This is becoming a hobby." },
+  { at: 75,   msg: "You're better at this than most things." },
+  { at: 100,  msg: "Do you have anything else to do?" },
+  { at: 150,  msg: "Please drink some water." },
+  { at: 200,  msg: "Your mouse did not consent to this." },
+  { at: 300,  msg: "We've notified no one. But we could." },
+  { at: 500,  msg: "We're starting to worry." },
+  { at: 750,  msg: "Have you considered therapy?" },
+  { at: 1000, msg: "Achievement unlocked: Professional Clicker." },
+  { at: 1500, msg: "The button has accepted you as its own." },
+  { at: 2000, msg: "You are the reason this exists." },
+  { at: 5000, msg: "We have no words. Only respect." },
+];
+
+const milestoneSet = new Set(milestones.map(m => m.at));
+const milestoneMap = Object.fromEntries(milestones.map(m => [m.at, m.msg]));
+
+const milestoneOrder = milestones.map(m => m.at);
+
+let count = 0;
+let streak = 0;
+let lastClickTime = 0;
+let streakTimer = null;
+let clickTimes = [];
+let bestCps = 0;
+let currentMilestoneMsg = '';
+
+const counterEl = document.getElementById('counter');
+const milestoneEl = document.getElementById('milestone-text');
+const streakEl = document.getElementById('streak');
+const cpsEl = document.getElementById('cps');
+const bestCpsEl = document.getElementById('best-cps');
+const progressFill = document.getElementById('progress-fill');
+const nextMilestoneLabel = document.getElementById('next-milestone-label');
+const btn = document.getElementById('main-btn');
+const rippleContainer = document.getElementById('ripple-container');
+
+function getNextMilestone(n) {
+  for (let m of milestoneOrder) {
+    if (m > n) return m;
+  }
+  return null;
+}
+
+function getPrevMilestone(n) {
+  let prev = 0;
+  for (let m of milestoneOrder) {
+    if (m <= n) prev = m;
+    else break;
+  }
+  return prev;
+}
+
+function updateProgress(n) {
+  const next = getNextMilestone(n);
+  const prev = getPrevMilestone(n);
+  if (!next) {
+    progressFill.style.width = '100%';
+    nextMilestoneLabel.textContent = '∞';
+    return;
+  }
+  const pct = ((n - prev) / (next - prev)) * 100;
+  progressFill.style.width = Math.min(pct, 100) + '%';
+  nextMilestoneLabel.textContent = next.toLocaleString();
+}
+
+function updateCps() {
+  const now = Date.now();
+  clickTimes = clickTimes.filter(t => now - t < 1000);
+  const cps = clickTimes.length;
+  cpsEl.textContent = cps.toFixed(1);
+  if (cps > bestCps) {
+    bestCps = cps;
+    bestCpsEl.textContent = bestCps.toFixed(1);
+  }
+}
+
+function showMilestone(msg) {
+  milestoneEl.classList.remove('show');
+  void milestoneEl.offsetWidth;
+  milestoneEl.textContent = msg;
+  milestoneEl.classList.add('show');
+}
+
+function spawnConfetti(x, y) {
+  const colors = ['#f5b8d0','#f0a0c0','#e8d0f0','#fce0f0','#f8c0e0','#e0b0d8'];
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-particle';
+    el.style.left = (x + (Math.random() - 0.5) * 60) + 'px';
+    el.style.top = (y + (Math.random() - 0.5) * 30) + 'px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDelay = (Math.random() * 0.15) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+}
+
+function addRipple(e) {
+  const rect = btn.getBoundingClientRect();
+  let cx, cy;
+  if (e.touches && e.touches[0]) {
+    cx = e.touches[0].clientX - rect.left;
+    cy = e.touches[0].clientY - rect.top;
+  } else {
+    cx = (e.clientX || rect.left + rect.width / 2) - rect.left;
+    cy = (e.clientY || rect.top + rect.height / 2) - rect.top;
+  }
+  const rip = document.createElement('div');
+  rip.className = 'ripple';
+  rip.style.left = cx + 'px';
+  rip.style.top = cy + 'px';
+  rip.style.width = '60px';
+  rip.style.height = '60px';
+  rip.style.marginLeft = '-30px';
+  rip.style.marginTop = '-30px';
+  rippleContainer.appendChild(rip);
+  setTimeout(() => rip.remove(), 600);
+}
+
+function handleClick(e) {
+  e.preventDefault();
+  count++;
+  streak++;
+  const now = Date.now();
+  clickTimes.push(now);
+
+  clearTimeout(streakTimer);
+  streakTimer = setTimeout(() => {
+    streak = 0;
+    streakEl.textContent = '0';
+  }, 1500);
+
+  counterEl.classList.remove('bump');
+  void counterEl.offsetWidth;
+  counterEl.classList.add('bump');
+  counterEl.textContent = count.toLocaleString();
+
+  streakEl.textContent = streak;
+  updateCps();
+  updateProgress(count);
+  addRipple(e);
+
+  if (milestoneSet.has(count)) {
+    const msg = milestoneMap[count];
+    showMilestone(msg);
+    const rect = btn.getBoundingClientRect();
+    spawnConfetti(rect.left + rect.width / 2, rect.top);
+  }
+
+  btn.classList.remove('pressed');
+  void btn.offsetWidth;
+  btn.classList.add('pressed');
+  lastClickTime = now;
+
+  setTimeout(updateCps, 1100);
+}
+
+btn.addEventListener('click', handleClick);
+btn.addEventListener('touchend', handleClick, { passive: false });
+
+updateProgress(0);
+</script>
+</body>
+</html>
